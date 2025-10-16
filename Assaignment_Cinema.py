@@ -125,7 +125,7 @@ def update_customer():
                 print("Old data:", parts)
 
                 while True:
-                    name = input("Enter new name: ").strip()
+                    name = input("Enter new name: ").strip().capitalize()
                     if name.replace(" ", "").isalpha():
                         break
                     else:
@@ -201,10 +201,10 @@ def show_movies():
         with open("movie.txt", "r") as file:
             lines = file.readlines()
             if not lines:
-                print("❌ The file is empty.")
+                print(" The file is empty.")
                 return []
     except FileNotFoundError:
-        print("❌ No movies found (file not found).")
+        print(" No movies found (file not found).")
         return []
 
     print("\n🎬 --- Movies ---")
@@ -245,7 +245,7 @@ def get_maintenance_auditoriums():
             bad_auditoriums.append(aud_id)
     return bad_auditoriums
 
-# show showtimes for one movie ✅
+# show showtimes for one movie 
 def show_showtimes(movie_id):
     try:
         with open("movie.txt", "r") as file:
@@ -296,7 +296,7 @@ def new_booking_id():
         next_num = 1
     return "B" + str(next_num).zfill(3)   # Example: B001, B002...
 
-# book tickets, the proccess of booking ✅
+# book tickets, the proccess of booking 
 def book_ticket():
     print("\n--- Ticket Booking ---")
 
@@ -304,7 +304,7 @@ def book_ticket():
     while True:
         cust_id = input("Enter your Customer ID: ").strip().upper()
         if not customer_exists(cust_id):
-            print("❌ Customer ID not found. Please register first.")
+            print(" Customer ID not found. Please register first.")
             continue
         else:
             break
@@ -328,11 +328,11 @@ def book_ticket():
                             found_match = True
                             break
         except FileNotFoundError:
-            print("❌ No movies file found.")
+            print(" No movies file found.")
             continue
 
         if not found_match:
-            print("❌ Movie ID and Name do not match.")
+            print(" Movie ID and Name do not match.")
             continue
         else:
             break
@@ -355,11 +355,11 @@ def book_ticket():
             continue
 
         if not available_times:
-            print("❌ No showtimes available for this movie.")
+            print(" No showtimes available for this movie.")
             continue
 
         if showtime not in available_times:
-            print(f"❌ This showtime is not available for that movie. Available: {', '.join(available_times)}")
+            print(f" This showtime is not available for that movie. Available: {', '.join(available_times)}")
             continue
         else:
             break
@@ -404,17 +404,17 @@ def book_ticket():
      invalid_or_booked = False
      for s in seats:
         if s not in all_seats:
-            print(f"❌ Invalid seat number: {s}. Please choose only from the shown seats.")
+            print(f" Invalid seat number: {s}. Please choose only from the shown seats.")
             invalid_or_booked = True
             
         if s in booked:
-            print(f"❌ Seat {s} is already booked.")
+            print(f" Seat {s} is already booked.")
             invalid_or_booked = True
      if invalid_or_booked:
             print("Please re-enter valid available seats.\n")
             continue
      else:   
-        print("✅ Seats confirmed!")
+        print(" Seats confirmed!")
         break  
          
 
@@ -435,7 +435,7 @@ def book_ticket():
             discount = 0
             break
         else:
-            print("❌ Invalid input. Please enter 'yes' or 'no'.")
+            print(" Invalid input. Please enter 'yes' or 'no'.")
             continue
 
     # Tax calculation (unchanged)
@@ -451,7 +451,7 @@ def book_ticket():
         if payment in ["Cash", "Card"]:
             break
         else:
-            print("❌ Invalid payment method. Choose 'Cash' or 'Card'.")
+            print(" Invalid payment method. Choose 'Cash' or 'Card'.")
 
     # Save booking (unchanged) in the file booking.txt
     booking_id = new_booking_id()
@@ -477,7 +477,6 @@ def book_ticket():
     print("Thank you for your booking! Enjoy the movie 🎬")
     print("-" * 30)
     exit()
-
 def cancel_booking():
     print("\n--- Cancel Booking ---")
     booking_id = input("Enter your Booking ID (e.g., B001): ").strip().upper()
@@ -486,7 +485,7 @@ def cancel_booking():
         with open("booking.txt", "r") as file:
             lines = file.readlines()
     except FileNotFoundError:
-        print("❌ No bookings found.")
+        print(" No bookings found.")
         return
 
     found = False
@@ -513,7 +512,7 @@ def cancel_booking():
             print(f"Booking found: {b_id} for Movie {movie_id}: {movie_name} at {showtime}")
             confirm = input("Do you really want to cancel this booking? (yes/no): ").strip().lower()
             if confirm != "yes":
-                print("❌ Cancellation aborted.")
+                print(" Cancellation aborted.")
                 new_lines.append(line)
                 continue
                 # print(f"{booking_id:<10}{movie_id:<10}{movie_name:<20}{showtime:<15}{seats:<15}{payment}")
@@ -535,12 +534,12 @@ def cancel_booking():
                 seat_file.write(",".join(booked))
 
             # Mark as cancelled 
-            print(f"✅ Booking {b_id} deleted successfully. Freed seats: {', '.join(seats)}")
+            print(f" Booking {b_id} deleted successfully. Freed seats: {', '.join(seats)}")
         else:
             new_lines.append(line)
 
     if not found:
-        print("❌ Booking ID not found.")
+        print(" Booking ID not found.")
         return
 
     # Save updates
@@ -556,10 +555,10 @@ def view_bookings():
         with open("booking.txt", "r") as file:
             lines = file.readlines()
             if not lines:
-                print("❌ No bookings found.")
+                print(" No bookings found.")
                 return
     except FileNotFoundError:
-        print("❌ booking.txt not found.")
+        print(" booking.txt not found.")
         return
 
     print(f"\n📖 Bookings for Customer ID: {cust_id}")
@@ -581,7 +580,7 @@ def view_bookings():
             exit()
 
     if not found:
-        print("❌ No bookings found for this customer.")
+        print(" No bookings found for this customer.")
 #--------------------------------------------------------------------------------------
 # --- Main Program ---
 #--------------------------------------------------------------------------------------
@@ -611,11 +610,11 @@ def customer_menu_flow():
 
                     # Name input
                     while True:
-                        name = input("What's your name: ").strip()
+                        name = input("What's your name: ").strip().capitalize()
                         if name.replace(" ", "").isalpha():
                             break
                         else:
-                            print("❌ Invalid name. Please enter only letters and spaces.")
+                            print(" Invalid name. Please enter only letters and spaces.")
 
                     # Phone input
                     while True:
@@ -623,7 +622,7 @@ def customer_menu_flow():
                         if phone.isdigit() and 7 <= len(phone) <= 15:
                             break
                         else:
-                            print("❌ Invalid phone number. Use digits only (7–15 digits).")
+                            print(" Invalid phone number. Use digits only (7–15 digits).")
 
                     # Email input
                     while True:
@@ -631,7 +630,7 @@ def customer_menu_flow():
                         if "@" in email and "." in email.split("@")[-1]:
                             break
                         else:
-                            print("❌ Invalid email format. Example: name@gmail.com")
+                            print(" Invalid email format. Example: name@gmail.com")
 
                     # Save customer
                     customer = [cust_id, name, phone, email]
@@ -657,13 +656,12 @@ def customer_menu_flow():
                             elif book_now == "no":
                                 print("Returning to customer menu.")
                         else:
-                            print("❌ Movie ID not found.")
+                            print(" Movie ID not found.")
                     else:
-                        print("❌ No movies found.")
+                        print(" No movies found.")
 
                 elif choice == "4":
                     input("To book a ticket, you must first view the movies and showtimes. Press Enter to continue...")
-
                     show_movies()
                 
                 elif choice == "5":
@@ -676,7 +674,7 @@ def customer_menu_flow():
                     break  # Back to main menu
 
                 else:
-                   print("❌ Invalid choice. Try again.")
+                   print(" Invalid choice. Try again.")
 
         elif Job == "2":
             # Manager menu loop
@@ -698,14 +696,14 @@ def customer_menu_flow():
                     break  # Back to main menu
 
                 else:
-                    print("❌ Invalid choice. Try again.")
+                    print(" Invalid choice. Try again.")
 
         elif Job == "3":
             print("Thank you for using the system. Goodbye!")
             break # stop the program
 
         else:
-            print("❌ Invalid choice. Please select 1, 2, or 3.")
+            print(" Invalid choice. Please select 1, 2, or 3.")
 
 #--------------------------------------------------------------------------------------
 # --- Customer Menu ---
@@ -728,11 +726,11 @@ def customer_menu_flow():
 
             # Name input
             while True:
-                name = input("Enter your name: ").strip()
+                name = input("Enter your name: ").strip().capitalize()
                 if name.replace(" ", "").isalpha():
                     break
                 else:
-                    print("❌ Invalid name. Please enter only letters and spaces.")
+                    print(" Invalid name. Please enter only letters and spaces.")
 
             # Phone input
             while True:
@@ -740,7 +738,7 @@ def customer_menu_flow():
                 if phone.isdigit() and 7 <= len(phone) <= 15:
                     break
                 else:
-                    print("❌ Invalid phone number. Use digits only (7–15 digits).")
+                    print(" Invalid phone number. Use digits only (7–15 digits).")
 
             # Email input
             while True:
@@ -748,7 +746,7 @@ def customer_menu_flow():
                 if "@" in email and "." in email.split("@")[-1]:
                     break
                 else:
-                    print("❌ Invalid email format. Example: name@gmail.com")
+                    print(" Invalid email format. Example: name@gmail.com")
 
             # Save customer
             customer = [cust_id, name, phone, email]
@@ -776,7 +774,7 @@ def customer_menu_flow():
             break
 
         else:
-            print("❌ Invalid choice. Please enter a number between 1 and 7.")
+            print(" Invalid choice. Please enter a number between 1 and 7.")
 
 
 # -----------------------------------------------------------------------------------------
@@ -940,7 +938,7 @@ def book_tickets():
         print(f"{show_id} - {screen} - {time} - {seats} seats")
 
     showtime_id = input("\nShowtime ID: ").strip().upper()
-    customer = input("Customer Name: ").strip()
+    customer = input("Customer Name: ").strip().capitalize()
     try:
         num_seats = int(input("Number of seats: ").strip())
         if num_seats <= 0:
@@ -1065,7 +1063,7 @@ def modify_booking():
             print("2. Change Seats")
             choice = input("Choice: ").strip()
             if choice == "1":
-                new_name = input("New name: ").strip()
+                new_name = input("New name: ").strip().capitalize()
                 if new_name:
                     b[1] = new_name
                     print("Updated!")
@@ -1430,17 +1428,22 @@ def movies_menu():
         print("\n=== MOVIES (Manager) ===\n1. Add  2. Update  3. Remove  4. View  5. Back")
         c = input("Option: ").strip()
         if c == "1":
-            add_movie(input("Title: ").strip(), input("Genre: ").strip(), input("Duration (min): ").strip(), input("Time: ").strip(), input("Date (YYYY-MM-DD): ").strip(), input("Price: ").strip())
+            add_movie(input("Title: ").strip().capitalize(),
+                       input("Genre: ").strip().capitalize(),
+                         input("Duration (min): ").strip(),
+                           input("Time: ").strip(),
+                            input("Date (YYYY-MM-DD): ").strip(),
+                            input("Price: ").strip())
         elif c == "2":
             view_movies_manager()
-            update_movie(input("ID: ").strip(), input("New Title (skip): ").strip() or None,
+            update_movie(input("ID: ").strip().upper(), input("New Title (skip): ").strip().upper() or None,
                         input("New Genre (skip): ").strip() or None, input("New Duration (skip): ").strip() or None, 
                         input("New Time (skip): ").strip() or None,
                         input("New Date (skip): ").strip() or None,
                         input("New Price (skip): ").strip() or None)
         elif c == "3":
             view_movies_manager()
-            remove_movie(input("Movie ID: ").strip())
+            remove_movie(input("Movie ID: ").strip().upper())
         elif c == "4":
             view_movies_manager()
         elif c == "5":
@@ -1501,14 +1504,18 @@ def showtimes_menu():
         c = input("Option: ").strip()
         if c == "1":
             view_movies_manager()
-            add_showtime(input("Movie ID: ").strip(), input("Auditorium: ").strip(), input("Time (HH:MM or 07:00PM): ").strip())
+            add_showtime(input("Movie ID: ").strip().upper()
+            , input("Auditorium (A001): ").strip().upper()
+            , input("Time (HH:MM or 7:00PM): ").strip().upper())
         elif c == "2":
             view_showtimes_manager()
-            update_showtime(input("ID: ").strip(), input("Movie ID (skip): ").strip() or None,
-                          input("Auditorium (skip): ").strip() or None, input("Time (skip): ").strip() or None)
+            update_showtime(input("ID: ").strip().upper(),
+                           input("Movie ID (skip): ").strip().upper() or None,
+                           input("Auditorium (skip): ").strip().upper() or None,
+                           input("Time (skip): ").strip().upper() or None)
         elif c == "3":
             view_showtimes_manager()
-            remove_showtime(input("Showtime ID: ").strip())
+            remove_showtime(input("Showtime ID: ").strip().upper())
         elif c == "4":
             view_showtimes_manager()
         elif c == "5":
@@ -1584,7 +1591,9 @@ def tickets_menu():
             set_discount(input("Discount %: ").strip())
         elif c == "3":
             view_showtimes_manager()
-            manager_book_ticket(input("Showtime ID: ").strip(), input("Customer: ").strip(), input("Tickets: ").strip())
+            manager_book_ticket(input("Showtime ID: ").strip().upper(),
+                                input("Customer: ").strip().capitalize(),
+                                input("Tickets: ").strip())
         elif c == "4":
             view_bookings_manager()
         elif c == "5":
@@ -1672,7 +1681,7 @@ def report_technical_issue():
         return
 
     issues = ["projector", "sound", "air conditioner"]
-    issue = input("Enter issue type (projector / sound / air conditioner): ").lower()
+    issue = input("Enter issue type (projector / sound / air conditioner): ").strip().lower()
 
     if issue not in issues:
         print("Invalid issue type! Please enter projector, sound, or air conditioner.")
@@ -1729,7 +1738,7 @@ def update_equipment_status():
         return
 
     status_options = ["Under Maintenance", "Resolved"]
-    new_status = input("Enter new status (Under Maintenance / Resolved): ").strip()
+    new_status = input("Enter new status (Under Maintenance / Resolved): ").strip().capitalize()
 
     if new_status not in status_options:
         print("Invalid status! Please enter Under Maintenance or Resolved.")
@@ -1760,6 +1769,39 @@ def update_equipment_status():
         print("Error updating equipment_logs.txt!")
 
 
+# Technician Issue Report
+def technician_issue_report():
+    print("\n=== TECHNICIAN ISSUE REPORT ===")
+    try:
+        with open("equipment_logs.txt", "r", encoding="utf-8") as file:
+            lines = [line.strip() for line in file if line.strip()]
+            if not lines:
+                print("No records found.")
+                return
+
+            total_issues = 0
+            pending = 0
+            resolved = 0
+
+            for line in lines:
+                parts = [p.strip() for p in line.split(",")]
+                if len(parts) >= 3:
+                    _, status, issue = parts[:3]
+                    if issue.lower() != "none":
+                        total_issues += 1
+                    if status.lower() in ["pending", "under maintenance"]:
+                        pending += 1
+                    elif status.lower() in ["ready", "resolved"]:
+                        resolved += 1
+
+            print(f"Total Equipment Records: {len(lines)}")
+            print(f"Total Issues Reported: {total_issues}")
+            print(f"Pending / Under Maintenance: {pending}")
+            print(f"Resolved / Ready: {resolved}")
+
+    except FileNotFoundError:
+        print("Error: equipment_logs.txt not found!")
+
 # Technician Main Menu
 def technician_menu_flow():
     while True:
@@ -1769,7 +1811,8 @@ def technician_menu_flow():
         print("3. Report Technical Issue")
         print("4. Confirm Equipment Readiness")
         print("5. Update Equipment Status")
-        print("6. Exit")
+        print("6. View Issue Report") 
+        print("7. Exit")
 
         choice = input("Enter your choice: ").strip()
 
@@ -1784,6 +1827,8 @@ def technician_menu_flow():
         elif choice == "5":
             update_equipment_status()
         elif choice == "6":
+            technician_issue_report()
+        elif choice == "7":
             print("Exiting technician menu...")
             break
         else:
@@ -1878,3 +1923,4 @@ def main():
 # Run the main program
 if __name__ == "__main__":
         main()
+
